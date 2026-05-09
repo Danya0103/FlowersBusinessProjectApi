@@ -1,0 +1,14 @@
+﻿namespace FlowersBusinessProjectApi.DTOs.ClientList;
+
+public class ClientResponceDto
+{
+    public int Id { get; set; }
+    
+    public string Name { get; set; }
+    
+    public int PhoneNumber { get; set; }
+    
+    public string Payment { get; set; }
+    
+    public DateTime? ExpirationDate { get; set; }
+}

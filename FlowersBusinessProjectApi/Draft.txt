@@ -1,0 +1,41 @@
+I. database: +-
+
+Table 1 - client_info ClientInfo: Айді, ім'я клієнта, номер телефону, спосіб оплати, дата звернення;
+Table 2 - Assortment: Айді, назва товару, кількість, наявність, ціна за одиницю, термін придатності;
+Table 3 - Orders: Айді, №Замовлення, ClientInfo(ID), опис замовлення, дата замовлення;
+
+CRUD: create-read-update-delete
+
+isAdmin; isWorker; isClient : role
+
+
+II. Connect database to project (DbContext + Models) +
+
+III. Methods???  TODO DZ
+які будуть в нас методи в проєкті
+
+1. Створити новий продукт в асортимент (передати-отримати)
+2. Видалити продукт з асортименту - для адміна видалення з можливих товарів
+3. Редагувати існуючий продукт з асортименту - для адміна редагування з можливих товарів
+4. ?Блокування клієнта?
+5. Редагування
+6. Видалення існуючого замовлення - для клієнта
+7. Створення замовлення
+8. Прийняття замовлення ???
+9. Зміна статусу замовлення
+10. Пошук замовлення
+11. Пошук товару в асортименті
+12. Пошук клієнта
+
+IV. DTOs: data transfer object 
+
+CreateNewProduct: NewProductDTO(title, amount, status, price)
+
+
+V. Service
+Service інтерфейси: IService (які методи можуть бути)   ICreateNewProduct, IUpdateProduct, 
+Serive класи: class (як ці методи працюють)
+
+VI. Controllets
+
+VII. Tests

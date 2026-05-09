@@ -1,0 +1,6 @@
+@FlowersBusinessProjectApi_HostAddress = http://localhost:5098
+
+GET {{FlowersBusinessProjectApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
