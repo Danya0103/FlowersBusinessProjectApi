@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace FlowersBusinessProjectApi.DTOs.ClientList;
+namespace FlowersBusinessProjectApi.DTOs.Admin;
 
 public class BlockClientDto
 {
     [Required]
-    public int Id { get; set; }
+    public int Id { get; set; } // TODO
 }

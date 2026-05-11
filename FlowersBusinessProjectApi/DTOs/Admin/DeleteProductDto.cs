@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace FlowersBusinessProjectApi.DTOs.Assortment;
+namespace FlowersBusinessProjectApi.DTOs.Admin;
 
 public class DeleteProductDto
 {   
     [Required]
-    public int Id { get; set; }
+    public int Id { get; set; } // TODO
 }

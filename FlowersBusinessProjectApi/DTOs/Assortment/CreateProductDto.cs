@@ -2,6 +2,8 @@
 
 namespace FlowersBusinessProjectApi.DTOs.Assortment;
 
+
+// DTO чисто для адміна - dto наповнення асортименту товарів що продаються
 public class CreateProductDto 
 {
     [Required, MaxLength(100)]
