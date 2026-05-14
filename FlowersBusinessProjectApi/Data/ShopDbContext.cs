@@ -28,6 +28,8 @@ public partial class ShopDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasPostgresEnum("payment_methods", new[] { "Cash", "Card" });
+
         modelBuilder.Entity<AssortmentInfo>(entity =>
         {
             entity.HasKey(e => e.AssortmentId).HasName("assortment_info_pkey");
@@ -36,16 +38,9 @@ public partial class ShopDbContext : DbContext
 
             entity.Property(e => e.AssortmentId).HasColumnName("assortment_id");
             entity.Property(e => e.AssortmentAvailability).HasColumnName("assortment_availability");
-            entity.Property(e => e.AssortmentQuantity)
-                .HasMaxLength(20)
-                .HasColumnName("assortment_quantity");
-            entity.Property(e => e.AssortmentShelfLife)
-                .HasMaxLength(20)
-                .HasColumnName("assortment_shelf_life");
+            entity.Property(e => e.AssortmentQuantity).HasColumnName("assortment_quantity");
             entity.Property(e => e.AssortmentTitle).HasColumnName("assortment_title");
-            entity.Property(e => e.AssortmentUnitPrice)
-                .HasMaxLength(20)
-                .HasColumnName("assortment_unit_price");
+            entity.Property(e => e.AssortmentUnitPrice).HasColumnName("assortment_unit_price");
         });
 
         modelBuilder.Entity<ClientInfo>(entity =>
@@ -56,11 +51,8 @@ public partial class ShopDbContext : DbContext
 
             entity.Property(e => e.ClientId).HasColumnName("client_id");
             entity.Property(e => e.ClientName).HasColumnName("client_name");
-            entity.Property(e => e.PaymentMethod)
-                .HasMaxLength(50)
-                .HasColumnName("payment_method");
             entity.Property(e => e.PhoneNumber)
-                .HasMaxLength(20)
+                .HasMaxLength(13)
                 .HasColumnName("phone_number");
             entity.Property(e => e.RequestDate)
                 .HasDefaultValueSql("CURRENT_DATE")
@@ -74,15 +66,17 @@ public partial class ShopDbContext : DbContext
             entity.ToTable("customer_orders");
 
             entity.Property(e => e.CustomerOrderId).HasColumnName("customer_order_id");
-            entity.Property(e => e.CustomerId).HasColumnName("customer_id");
+            entity.Property(e => e.CustomerClientId).HasColumnName("customer_client_id");
             entity.Property(e => e.CustomerOrderDate)
                 .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("customer_order_date");
             entity.Property(e => e.CustomerOrderDescription).HasColumnName("customer_order_description");
-            entity.Property(e => e.CustomerOrderNumber)
-                .HasMaxLength(50)
-                .HasColumnName("customer_order_number");
+            entity.Property(e => e.CustomerOrderPrice).HasColumnName("customer_order_price");
+
+            entity.HasOne(d => d.CustomerClient).WithMany(p => p.CustomerOrders)
+                .HasForeignKey(d => d.CustomerClientId)
+                .HasConstraintName("customer_orders_customer_client_id_fkey");
         });
 
         OnModelCreatingPartial(modelBuilder);

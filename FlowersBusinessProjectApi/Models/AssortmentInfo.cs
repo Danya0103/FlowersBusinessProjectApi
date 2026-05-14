@@ -9,11 +9,9 @@ public partial class AssortmentInfo
 
     public string AssortmentTitle { get; set; } = null!;
 
-    public string? AssortmentQuantity { get; set; }
+    public int AssortmentQuantity { get; set; }
 
-    public string? AssortmentAvailability { get; set; }
+    public bool AssortmentAvailability { get; set; }
 
-    public string? AssortmentUnitPrice { get; set; }
-
-    public string? AssortmentShelfLife { get; set; }
+    public decimal AssortmentUnitPrice { get; set; }
 }
