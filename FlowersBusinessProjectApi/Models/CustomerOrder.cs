@@ -13,7 +13,7 @@ public partial class CustomerOrder
 
     public decimal CustomerOrderPrice { get; set; }
 
-    public int? CustomerClientId { get; set; }
+    public int CustomerClientId { get; set; }
 
     public virtual ClientInfo? CustomerClient { get; set; }
 }

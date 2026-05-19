@@ -51,10 +51,10 @@ public partial class ShopDbContext : DbContext
 
             entity.Property(e => e.ClientId).HasColumnName("client_id");
             entity.Property(e => e.ClientName).HasColumnName("client_name");
-            entity.Property(e => e.PhoneNumber)
+            entity.Property(e => e.ClientPhoneNumber)
                 .HasMaxLength(13)
                 .HasColumnName("phone_number");
-            entity.Property(e => e.RequestDate)
+            entity.Property(e => e.ClientRequestDate)
                 .HasDefaultValueSql("CURRENT_DATE")
                 .HasColumnName("request_date");
         });

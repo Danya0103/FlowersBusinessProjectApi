@@ -23,14 +23,14 @@ public interface IFlowersService
     Task<ClientResponceDto?> BlockClientAsync(int id);
 
     Task<ClientResponceDto?> GetClientByIdAsync(int id);
-    Task<ClientResponceDto?> GetAllClientsByIdAsync();
+    Task<ClientResponceDto?> GetAllClientsAsync();
     
     
     // ------- Tasks для списку замовлень ----------
     Task<OrderResponceDto?> CreateOrderAsync(CreateOrderDto dto);
-    Task<OrderResponceDto?> UpdateOrderAsync(UpdateProductDto dto, int id);
+    Task<OrderResponceDto?> UpdateOrderAsync(UpdateOrderDto dto, int id);
     Task<OrderResponceDto?> DeleteOrderAsync(int id);
 
     Task<OrderResponceDto?> GetOrderByIdAsync(int id);
-    Task<OrderResponceDto?> GetAllOrdersByIdAsync();
+    Task<OrderResponceDto?> GetAllOrdersAsync();
 }

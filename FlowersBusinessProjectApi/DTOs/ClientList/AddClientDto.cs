@@ -13,7 +13,7 @@ public class AddClientDto
     [Required]
     public string Payment { get; set; } // TODO Enum payment 
     
-    public DateTime? OrderDate { get; set; }
+    public DateTime? OrderDate { get; set; } // TODO: Model
     
 }
 

@@ -10,7 +10,7 @@ public class ProductResponceDto
     
     public string Availability { get; set; }
     
-    public int? Price { get; set; }
+    public decimal? Price { get; set; }
     
     public DateTime? ExpirationDate { get; set; }
 }
