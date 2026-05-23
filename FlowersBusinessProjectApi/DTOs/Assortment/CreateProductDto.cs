@@ -13,10 +13,10 @@ public class CreateProductDto
     public int Quantity { get; set; }
     
     [Required]
-    public string Availability { get; set; }
+    public bool Availability { get; set; }
     
     [Range(0, 100000)]
-    public decimal? Price { get; set; }
+    public decimal Price { get; set; }
     
     public DateTime? ExpirationDate { get; set; }
 }

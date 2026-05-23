@@ -8,7 +8,7 @@ public class AddClientDto
     public string Name { get; set; } 
     
     [Required, Range(0, 15)]
-    public int PhoneNumber { get; set; }
+    public string PhoneNumber { get; set; }
     
     [Required]
     public string Payment { get; set; } // TODO Enum payment 

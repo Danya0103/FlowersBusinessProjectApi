@@ -11,26 +11,26 @@ public interface IFlowersService
     // ------- Tasks для асортименту --------
     Task<ProductResponceDto?> CreateProductAsync(CreateProductDto dto);
     Task<ProductResponceDto?> UpdateProductAsync(UpdateProductDto dto, int id);
-    Task<ProductResponceDto?> DeleteProductAsync(int id);
+    Task<bool> DeleteProductAsync(int id);
     
     Task<ProductResponceDto?> GetProductByIdAsync(int id);
-    Task<ProductResponceDto?> GetAllProductsAsync();
+    Task<IEnumerable<ProductResponceDto?>> GetAllProductsAsync();
     
     
     // ------- Tasks для списку клієнтів ----------
     Task<ClientResponceDto?> AddClientAsync(AddClientDto dto);
     Task<ClientResponceDto?> UpdateClientAsync(UpdateClientDto dto, int id);
-    Task<ClientResponceDto?> BlockClientAsync(int id);
+    Task<bool> BlockClientAsync(int id);
 
     Task<ClientResponceDto?> GetClientByIdAsync(int id);
-    Task<ClientResponceDto?> GetAllClientsAsync();
+    Task<IEnumerable<ClientResponceDto?>> GetAllClientsAsync();
     
     
     // ------- Tasks для списку замовлень ----------
     Task<OrderResponceDto?> CreateOrderAsync(CreateOrderDto dto);
     Task<OrderResponceDto?> UpdateOrderAsync(UpdateOrderDto dto, int id);
-    Task<OrderResponceDto?> DeleteOrderAsync(int id);
+    Task<bool> DeleteOrderAsync(int id);
 
     Task<OrderResponceDto?> GetOrderByIdAsync(int id);
-    Task<OrderResponceDto?> GetAllOrdersAsync();
+    Task<IEnumerable<OrderResponceDto?>> GetAllOrdersAsync();
 }
