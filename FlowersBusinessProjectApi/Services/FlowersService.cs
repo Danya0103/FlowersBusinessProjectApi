@@ -187,4 +187,22 @@ public class FlowersService : IFlowersService
         Price = order.CustomerOrderPrice,
         ClientId = order.CustomerClientId
     };
+    
+    
+    
+    // --------
+    public Task<ClientResponceDto?> UpdateClientAsync(UpdateClientDto dto, int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<OrderResponceDto?> UpdateOrderAsync(UpdateOrderDto dto, int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<ProductResponceDto?> UpdateProductAsync(UpdateProductDto dto, int id)
+    {
+        throw new NotImplementedException();
+    }
 }

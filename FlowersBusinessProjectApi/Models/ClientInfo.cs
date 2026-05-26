@@ -11,10 +11,10 @@ public partial class ClientInfo
 
     public string ClientPhoneNumber { get; set; } = null!;
 
+    public DateOnly? RequestDate { get; set; }
+
     public string ClientPaymentMethod { get; set; } = null!;
 
-    public DateOnly? ClientRequestDate { get; set; }
-    
     public bool ClientBlock { get; set; }
 
     public virtual ICollection<CustomerOrder> CustomerOrders { get; set; } = new List<CustomerOrder>();
