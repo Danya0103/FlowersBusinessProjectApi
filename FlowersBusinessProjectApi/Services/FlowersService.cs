@@ -58,8 +58,18 @@ public class FlowersService : IFlowersService
         return ToDto(product);
     }
 
+    public async Task<bool> DeleteProductAsync(int id)
+    {
+        var product = await _db.AssortmentInfos.FindAsync(id);
+        if (product is null) return false;
 
-    
+        _db.AssortmentInfos.Remove(product);
+        await _db.SaveChangesAsync();
+        return true;
+    }
+
+
+    // ---------------------- CLIENTS
     public async Task<ClientResponceDto?> GetClientByIdAsync(int id)
     {
         var client = await _db.ClientInfos.FindAsync(id);
@@ -85,14 +95,27 @@ public class FlowersService : IFlowersService
         {
             ClientName = dto.Name,
             ClientPaymentMethod = dto.Payment,
-            ClientPhoneNumber = dto.PhoneNumber
+            ClientPhoneNumber = dto.PhoneNumber,
+            ClientBlock = dto.Block
         };
         
         _db.ClientInfos.Add(client);
         await _db.SaveChangesAsync();
         return ToDto(client);
     }
+
     
+    // TODO check the progress
+    public async Task<bool> BlockClientAsync(int id)
+    {
+        var client = await _db.ClientInfos.FindAsync(id);
+        if (client is null) return false;
+
+        client.ClientBlock = true;
+        _db.ClientInfos.Update(client);
+        await _db.SaveChangesAsync();
+        return true;
+    }
     
     
     public async Task<OrderResponceDto?> GetOrderByIdAsync(int id)
@@ -109,11 +132,10 @@ public class FlowersService : IFlowersService
             .ToListAsync();
     }
 
-    public async Task<OrderResponceDto?> AddOrderAsync(OrderResponceDto dto)
+    public async Task<OrderResponceDto?> CreateOrderAsync(CreateOrderDto dto)
     {
         var order = new CustomerOrder()
         {
-            CustomerOrderId = dto.Id,
             CustomerClientId = dto.ClientId,
             CustomerOrderPrice = dto.Price,
             CustomerOrderDescription = dto.Description,
@@ -125,8 +147,17 @@ public class FlowersService : IFlowersService
         return ToDto(order);
     }
     
-    
-    
+    public async Task<bool> DeleteOrderAsync(int id)
+    {
+        var order = await _db.CustomerOrders.FindAsync(id);
+        if (order is null) return false;
+
+        _db.CustomerOrders.Remove(order);
+        await _db.SaveChangesAsync();
+        return true;
+    }
+
+
     // ---------------------------------------
     private static ProductResponceDto ToDto(AssortmentInfo product) => new()
     {
@@ -144,7 +175,8 @@ public class FlowersService : IFlowersService
         Name = client.ClientName,
         PhoneNumber = client.ClientPhoneNumber,
         Payment = client.ClientPaymentMethod,
-        ExpirationDate = DateTime.Today
+        ExpirationDate = DateTime.Today,
+        Block = client.ClientBlock
     };
 
     private static OrderResponceDto ToDto(CustomerOrder order) => new()

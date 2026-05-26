@@ -11,4 +11,6 @@ public class ClientResponceDto
     public string Payment { get; set; }
     
     public DateTime? ExpirationDate { get; set; }
+    
+    public bool Block { get; set; }
 }

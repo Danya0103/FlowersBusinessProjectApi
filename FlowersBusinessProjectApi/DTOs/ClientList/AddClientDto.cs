@@ -15,6 +15,8 @@ public class AddClientDto
     
     public DateTime? OrderDate { get; set; } // TODO: Model
     
+    [Required]
+    public bool Block { get; set; }
 }
 
 
