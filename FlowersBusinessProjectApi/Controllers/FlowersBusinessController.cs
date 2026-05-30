@@ -22,7 +22,7 @@ public class FlowersBusinessController : ControllerBase
     }
     
     // HttpGet, HttpPost, HttpPut, HttpDelete
-    [HttpGet("{id:int}")]
+    [HttpGet("get/product={id:int}")]
     public async Task<IActionResult> GetProductById(int id)
     {
         var product = await _service.GetProductByIdAsync(id);
@@ -33,7 +33,7 @@ public class FlowersBusinessController : ControllerBase
         return Ok(product);
     }
     
-    [HttpGet("{id:int}")]
+    [HttpGet("get/client={id:int}")]
     public async Task<IActionResult> GetClientById(int id)
     {
         var client = await _service.GetClientByIdAsync(id);
@@ -44,7 +44,7 @@ public class FlowersBusinessController : ControllerBase
         return Ok(client);
     }
     
-    [HttpGet("{id:int}")]
+    [HttpGet("get/order={id:int}")]
     public async Task<IActionResult> GetOrderById(int id)
     {
         var order = await _service.GetOrderByIdAsync(id);
@@ -55,7 +55,7 @@ public class FlowersBusinessController : ControllerBase
         return Ok(order);
     }
     
-    [HttpGet]
+    [HttpGet("get/products")]
     public async Task<IActionResult> GetAllProducts()
     {
         var products = await _service.GetAllProductsAsync();
@@ -63,7 +63,7 @@ public class FlowersBusinessController : ControllerBase
         
     }
     
-    [HttpGet]
+    [HttpGet("get/clients")]
     public async Task<IActionResult> GetAllClients()
     {
         var clients = await _service.GetAllClientsAsync();
@@ -71,7 +71,7 @@ public class FlowersBusinessController : ControllerBase
         
     }
     
-    [HttpGet]
+    [HttpGet("get/orders")]
     public async Task<IActionResult> GetAllOrders()
     {
         var orders = await _service.GetAllOrdersAsync();
@@ -79,7 +79,7 @@ public class FlowersBusinessController : ControllerBase
         
     }
 
-    [HttpPost]
+    [HttpPost("create/product/")]
     public async Task<IActionResult> CreateProduct([FromBody] CreateProductDto dto)
     {
         var product = await _service.CreateProductAsync(dto);
@@ -88,7 +88,7 @@ public class FlowersBusinessController : ControllerBase
         return CreatedAtAction(nameof(GetProductById), new { id = product.Id }, product);
     }
     
-    [HttpPost]
+    [HttpPost("create/client/")]
     public async Task<IActionResult> AddClient([FromBody] AddClientDto dto)
     {
         var client = await _service.AddClientAsync(dto);
@@ -97,7 +97,7 @@ public class FlowersBusinessController : ControllerBase
         return CreatedAtAction(nameof(GetClientById), new { id = client.Id }, client);
     }
     
-    [HttpPost]
+    [HttpPost("create/order/")]
     public async Task<IActionResult> CreateOrder([FromBody] CreateOrderDto dto)
     {
         var order = await _service.CreateOrderAsync(dto);
@@ -106,24 +106,31 @@ public class FlowersBusinessController : ControllerBase
         return CreatedAtAction(nameof(GetOrderById), new { id = order.Id }, order);
     }
     
-    [HttpDelete("{id:int}")]
+    [HttpDelete("delete/product={id:int}")]
     public async Task<IActionResult> DeleteProduct(int id)
     {
         var success = await _service.DeleteProductAsync(id);
         return success ? NoContent() : NotFound();
     }
     
-    [HttpDelete("{id:int}")]
+    [HttpDelete("delete/client={id:int}")]
     public async Task<IActionResult> BlockClient(int id)
     {
         var success = await _service.BlockClientAsync(id);
         return success ? NoContent() : NotFound();
     }
     
-    [HttpDelete("{id:int}")]
+    [HttpDelete("delete/order={id:int}")]
     public async Task<IActionResult> DeleteOrder(int id)
     {
         var success = await _service.DeleteOrderAsync(id);
         return success ? NoContent() : NotFound();
     }
+    
+    
+    // get/ - getById, showAll
+    // create/
+    // delete/
+    // update/
+    // main/ 
 }

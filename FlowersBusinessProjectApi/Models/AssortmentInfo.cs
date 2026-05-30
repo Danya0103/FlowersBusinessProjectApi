@@ -11,7 +11,7 @@ public partial class AssortmentInfo
 
     public int AssortmentQuantity { get; set; }
 
-    public bool AssortmentAvailability { get; set; }
+    public bool AssortmentAvailability { get; set; } 
 
     public decimal AssortmentUnitPrice { get; set; }
 }

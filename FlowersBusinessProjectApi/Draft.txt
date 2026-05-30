@@ -6,8 +6,6 @@ Table 3 - Orders: Айді, №Замовлення, ClientInfo(ID), опис з
 
 CRUD: create-read-update-delete
 
-isAdmin; isWorker; isClient : role
-
 
 II. Connect database to project (DbContext + Models) +
 

@@ -8,7 +8,7 @@ public class ProductResponceDto
     
     public int Quantity { get; set; }
     
-    public string Availability { get; set; }
+    public bool Availability { get; set; }
     
     public decimal? Price { get; set; }
     

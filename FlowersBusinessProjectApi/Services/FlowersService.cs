@@ -164,7 +164,7 @@ public class FlowersService : IFlowersService
         Id = product.AssortmentId,
         Title = product.AssortmentTitle,
         Quantity = product.AssortmentQuantity,
-        Availability = product.AssortmentTitle,
+        Availability = product.AssortmentAvailability,
         ExpirationDate = DateTime.Today,
         Price = product.AssortmentUnitPrice
     };
